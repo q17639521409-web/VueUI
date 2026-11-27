@@ -1,0 +1,46 @@
+import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig, loadEnv } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { viteMockServe } from 'vite-plugin-mock'
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd())
+  return {
+    plugins: [
+      vue(),
+      // 开发期 Mock：VITE_APP_MOCK=false 即可切到真实后端（走 server.proxy），api 层零改动
+      viteMockServe({
+        mockPath: 'src/mock',
+        enable: env.VITE_APP_MOCK === 'true',
+        watchFiles: true,
+      }),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `@use "@/assets/styles/variables.scss" as *;`,
+        },
+      },
+    },
+    server: {
+      port: 5173,
+      // 真实后端联调（VITE_APP_MOCK=false 时生效）：后期接微服务时按路径逐条分发
+      proxy: {
+        '/api': {
+          target: 'http://localhost:5000',
+          changeOrigin: true,
+        },
+        // '/api/auth': { target: 'http://localhost:5001', changeOrigin: true },
+        // '/api/order': { target: 'http://localhost:5002', changeOrigin: true },
+        // '/api/report': { target: 'http://localhost:5003', changeOrigin: true },
+      },
+    },
+  }
+})
