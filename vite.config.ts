@@ -30,11 +30,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      // 显式绑定 IPv4 回环，避免只监听 ::1 导致浏览器访问 localhost(127.0.0.1) 被拒
+      host: '127.0.0.1',
       port: 5173,
       // 真实后端联调（VITE_APP_MOCK=false 时生效）：后期接微服务时按路径逐条分发
       proxy: {
         '/api': {
-          target: 'http://localhost:5000',
+          target: 'http://localhost:19103',
           changeOrigin: true,
         },
         // '/api/auth': { target: 'http://localhost:5001', changeOrigin: true },
