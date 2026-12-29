@@ -36,8 +36,14 @@ export default defineConfig(({ mode }) => {
       // 真实后端联调（VITE_APP_MOCK=false 时生效）：后期接微服务时按路径逐条分发
       proxy: {
         '/api': {
-          target: 'http://localhost:19103',
+          target: 'http://127.0.0.1:19103',
           changeOrigin: true,
+        },
+        // SanTask 工具服务（http://127.0.0.1:19192）：去掉 /santask-api 前缀后转发到 /api/*
+        '/santask-api': {
+          target: 'http://127.0.0.1:19192',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/santask-api/, ''),
         },
         // '/api/auth': { target: 'http://localhost:5001', changeOrigin: true },
         // '/api/order': { target: 'http://localhost:5002', changeOrigin: true },

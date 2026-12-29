@@ -72,6 +72,30 @@ export const MENU_TREE: MenuVO[] = [
       },
     ],
   },
+  {
+    id: 2,
+    parentId: 0,
+    name: 'SanTask',
+    title: 'SanTask 工具',
+    path: '/santask',
+    component: 'ParentView',
+    icon: 'Tools',
+    sort: 2,
+    hidden: false,
+    type: 'dir',
+    children: [
+      { id: 20, parentId: 2, name: 'SanTaskJobs', title: '任务中心', path: '/santask/jobs', component: 'santask/jobs/index', icon: 'List', sort: 1, hidden: false, type: 'menu' },
+      { id: 21, parentId: 2, name: 'SanTaskLogPull', title: '日志拉取', path: '/santask/log-pull', component: 'santask/log-pull/index', icon: 'Download', sort: 2, hidden: false, type: 'menu' },
+      { id: 22, parentId: 2, name: 'SanTaskLogSearch', title: '日志搜索', path: '/santask/log-search', component: 'santask/log-search/index', icon: 'Search', sort: 3, hidden: false, type: 'menu' },
+      { id: 23, parentId: 2, name: 'SanTaskLogPipeline', title: '一键流水线', path: '/santask/log-pipeline', component: 'santask/log-pipeline/index', icon: 'Operation', sort: 4, hidden: false, type: 'menu' },
+      { id: 24, parentId: 2, name: 'SanTaskOracleProbe', title: 'Oracle 探测', path: '/santask/oracle-probe', component: 'santask/oracle-probe/index', icon: 'Aim', sort: 5, hidden: false, type: 'menu' },
+      { id: 25, parentId: 2, name: 'SanTaskUrlCheck', title: 'URL 检测', path: '/santask/url-check', component: 'santask/url-check/index', icon: 'Link', sort: 6, hidden: false, type: 'menu' },
+      { id: 26, parentId: 2, name: 'SanTaskLogSplit', title: '日志提取 SQL', path: '/santask/log-split', component: 'santask/log-split/index', icon: 'Document', sort: 7, hidden: false, type: 'menu' },
+      { id: 27, parentId: 2, name: 'SanTaskSqliteImport', title: 'SQLite 导入', path: '/santask/sqlite-import', component: 'santask/sqlite-import/index', icon: 'Tickets', sort: 8, hidden: false, type: 'menu' },
+      { id: 28, parentId: 2, name: 'SanTaskForward', title: 'HTTP 转发', path: '/santask/forward', component: 'santask/forward/index', icon: 'Promotion', sort: 9, hidden: false, type: 'menu' },
+      { id: 29, parentId: 2, name: 'SanTaskTextTool', title: '文本解码', path: '/santask/text-tool', component: 'santask/text-tool/index', icon: 'MagicStick', sort: 10, hidden: false, type: 'menu' },
+    ],
+  },
 ]
 
 // 菜单管理页操作的内存数据（挂 globalThis 避免多模块实例各持一份）

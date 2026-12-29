@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_APP_MOCK: string
   /** 站点标题 */
   readonly VITE_APP_TITLE: string
+  /** SanTask 工具服务基础路径 */
+  readonly VITE_APP_SANTASK_BASE: string
 }
 
 interface ImportMeta {
