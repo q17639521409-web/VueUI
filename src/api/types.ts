@@ -1,8 +1,11 @@
-// 与后端约定的通用响应结构
-export interface ApiResponse<T> {
-  code: number
-  message: string
+// 与后端约定的通用响应结构（CoreFrame 标准 ResultModel 外壳）
+export interface ResultModel<T = unknown> {
+  /** 业务状态码：'100000'=成功，'10001'=业务失败，'401'=登录失效（与 HTTP 401 配合） */
+  resultCode: string
+  resultMsg: string
   data: T
+  /** 框架自带的方法名字段，前端不使用 */
+  methodName?: string | null
 }
 
 // 分页

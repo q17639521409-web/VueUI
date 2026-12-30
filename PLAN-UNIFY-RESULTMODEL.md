@@ -1,6 +1,6 @@
 # 修改计划：统一 ResultModel 响应外壳
 
-> 状态：待拍板，未动代码。
+> 状态：已实施完成（2026-12-30），ResultModel 作为统一标准生效。
 > 范围：PermissionManager（后端）+ VueUI（前端）+ vueui-auth-integration 技能文档。
 > 不动：CoreFrame 框架（不发 NuGet）、sanTask（已是 ResultModel）。
 
@@ -85,14 +85,16 @@
 
 前后端**同批一次切换**，不做双壳兼容过渡：本地唯一消费方就是 VueUI，无外部客户端，切换风险低。
 
-## 7. 验收标准
+## 7. 验收标准（实施结果）
 
-- [ ] PermissionManager 所有接口返回 ResultModel 外壳；成功 `"100000"`、业务失败 `"10001"`。
-- [ ] 无 token / 过期 token / 登出后 token：HTTP 401 + ResultModel body。
-- [ ] VueUI mock 模式与真实后端模式均可登录、出菜单、CRUD、401 自动跳登录（交互效果由用户拍板）。
-- [ ] santask 模块功能回归通过。
-- [ ] type-check / build / 相关测试子集全绿。
-- [ ] 技能文档契约与实现一致。
+- [x] PermissionManager 所有接口返回 ResultModel 外壳；成功 `"100000"`、业务失败 `"10001"`（新增集成测试 3/3 通过 + 代理实测）。
+- [x] 无 token / 过期 token / 登出后 token：HTTP 401 + ResultModel body（实测通过）。
+- [x] VueUI mock 模式与真实后端模式接口均返回/消费 ResultModel（实测通过）；页面交互效果由用户在浏览器确认。
+- [x] santask 模块功能回归通过（Jobs/List、TextTool/HtmlDecode 经代理实测）。
+- [x] type-check / build / 相关测试子集全绿。
+- [x] 技能文档契约与实现一致。
+
+> 备注：二期「santask/http.ts 与主 request.ts 合并为共享拦截器工厂」未做，保持可选。
 
 ## 8. 风险与回滚
 

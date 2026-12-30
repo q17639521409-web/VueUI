@@ -35,12 +35,13 @@ export const tokenAccountMap: Map<string, MockAccount> =
   globalStore.__VUEUI_MOCK_TOKEN_MAP__ ??
   (globalStore.__VUEUI_MOCK_TOKEN_MAP__ = new Map())
 
+/** 与后端一致：ResultModel 外壳（resultCode / resultMsg / data / methodName） */
 export function ok<T>(data: T, message = '操作成功') {
-  return { code: 200, message, data }
+  return { resultCode: '100000', resultMsg: message, data, methodName: null }
 }
 
-export function fail(message = '操作失败', code = 500) {
-  return { code, message, data: null }
+export function fail(message = '操作失败', resultCode: string | number = '10001') {
+  return { resultCode: String(resultCode), resultMsg: message, data: null, methodName: null }
 }
 
 /** 生成假 JWT（结构与真 JWT 一致：header.payload.signature） */
